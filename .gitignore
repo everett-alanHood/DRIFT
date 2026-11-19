@@ -221,6 +221,7 @@ __marimo__/
 
 # DRIFT Additional Rules
 data/
+/outputs/
 corpora/
 CORAAL/
 coraal/

@@ -9,7 +9,7 @@ import numpy as np
 import pytest
 import soundfile as sf
 
-from drift.corpora.coraal import find_recordings, iter_chunks
+from drift.corpora.coraal import find_recordings, iter_chunks, load_snippet
 
 
 NATIVE_SR = 44_100
@@ -89,3 +89,13 @@ def test_stereo_is_downmixed(fake_corpus):
 def test_missing_root_is_clear(tmp_path):
     with pytest.raises(FileNotFoundError):
         find_recordings(tmp_path / "nope")
+
+
+def test_load_snippet_reads_the_right_slice(fake_corpus):
+    rec = by_key(find_recordings(fake_corpus), "ATL/interview one.wav")  # 7 s
+    y = load_snippet(rec, start_s=2.0, dur_s=1.5, sr=16_000)
+    assert len(y) == pytest.approx(1.5 * 16_000, abs=2)
+    # Past the end is clipped, not an error
+    assert len(load_snippet(rec, start_s=6.0, dur_s=5.0, sr=16_000)) == pytest.approx(16_000, abs=2)
+    with pytest.raises(ValueError):
+        load_snippet(rec, start_s=10.0, dur_s=1.0)

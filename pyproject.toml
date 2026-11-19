@@ -14,7 +14,10 @@ authors = [{ name = "Everett-Alan Hood" }]
 dynamic = ["dependencies"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8"]
+dev = [
+    "pytest>=8",
+    "praat-parselmouth>=0.4",   # Praat in Python: reference formants for validation
+]
 
 [tool.setuptools.dynamic]
 dependencies = { file = ["requirements.txt"] }

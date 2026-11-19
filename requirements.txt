@@ -8,7 +8,7 @@ numpy>=1.26
 scipy>=1.11
 librosa>=0.10       # LPC, STFT, resampling
 soundfile>=0.12     # streaming WAV reads
-pytest>=7.4         # unit tests
+matplotlib>=3.8     # visualizations
 
 # --- Stage 3: Learn (uncomment when we get there) ---------------------
 # torch>=2.3
